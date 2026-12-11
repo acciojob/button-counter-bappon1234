@@ -1,13 +1,23 @@
 
-import React from "react";
-import './../styles/App.css';
+import React, { useState } from "react";
+import "./App.css";
 
-const App = () => {
+function App() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = () => {
+    setCount((prevCount) => prevCount + 1);
+  };
+
   return (
-    <div>
-        {/* Do not remove the main div */}
+    <div className="App">
+      <p>Button clicked {count} times</p>
+
+      <button onClick={handleClick}>
+        Click Me
+      </button>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
